@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google" content="notranslate">
+<title>JANNATTI — Premium · Eco · Care</title>
+<meta name="description" content="JANNATTI: парфюмированные шампуни, гели для душа и бальзамы. Подарочные боксы. Доставка по Казахстану.">
+<meta name="theme-color" content="#3a0612">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#5c0a1d;--wine2:#3a0612;--deep:#22030a;--ruby:#a3173a;--gold:#d8b36a;--gold2:#f1dca4;--cream:#fbf5ee;--ink:#2a1216;--mut:#8c6b70}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--deep);color:var(--cream);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow-x:hidden}
+input,textarea{-webkit-user-select:text;user-select:text;font:inherit}
+img,svg{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.serif{font-family:"Cormorant Garamond",serif}
+.script{font-family:"Great Vibes",cursive;font-weight:400}
+
+/* header */
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:rgba(34,3,10,.92);border-bottom:1px solid rgba(216,179,106,.18)}
+.brand{display:flex;align-items:center;gap:10px}
+.mono{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#8d1230,#3a0612);color:var(--gold2);font-size:22px;line-height:1}
+.brand b{font-family:"Cormorant Garamond",serif;letter-spacing:.22em;font-size:17px;color:var(--gold2)}
+.brand small{display:block;font-size:9px;letter-spacing:.28em;color:var(--gold);opacity:.8;text-transform:uppercase}
+.wa-top{display:flex;align-items:center;gap:6px;font-size:13px;padding:8px 12px;border:1px solid rgba(216,179,106,.5);border-radius:20px;color:var(--gold2)}
+
+/* hero */
+.hero{position:relative;min-height:min(88vh,760px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px 60px;overflow:hidden;
+ background:radial-gradient(120% 80% at 50% 20%,#8d1230 0%,#5c0a1d 35%,#2a040c 75%,#1a0207 100%)}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 7px);pointer-events:none}
+.ring{position:relative;width:132px;height:132px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(216,179,106,.08);margin-bottom:22px}
+.ring .script{font-size:64px;color:var(--gold2);margin-top:-6px}
+.ring span:last-child{position:absolute;bottom:22px;font:600 10px Manrope;letter-spacing:.3em;color:var(--gold)}
+.hero h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(34px,9vw,58px);line-height:1.05;color:#fff}
+.hero h1 i{color:var(--gold2)}
+.hero p{margin:16px auto 26px;max-width:420px;color:#f0d9dc;opacity:.9;line-height:1.55;font-size:15px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{padding:15px 22px;border-radius:30px;font-weight:700;font-size:15px}
+.btn.gold{background:linear-gradient(180deg,#f1dca4,#c99b4e);color:#3a0612}
+.btn.line{border:1px solid rgba(241,220,164,.6);color:var(--gold2)}
+.hero-bottle{position:absolute;right:-30px;bottom:-20px;width:170px;opacity:.35;transform:rotate(-8deg)}
+.hero-bottle.l{left:-40px;right:auto;transform:rotate(10deg);width:140px;opacity:.25}
+.petal{position:absolute;top:-30px;width:18px;height:14px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,#d4234d,#7a0f24);opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.petal{display:none}}
+
+/* trio */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);background:var(--wine2);border-top:1px solid rgba(216,179,106,.25);border-bottom:1px solid rgba(216,179,106,.25)}
+.trio div{padding:18px 6px;text-align:center;border-right:1px solid rgba(216,179,106,.15)}
+.trio div:last-child{border:0}
+.trio b{display:block;font-family:"Cormorant Garamond",serif;font-size:20px;color:var(--gold2);letter-spacing:.08em}
+.trio small{font-size:11px;color:#e6c9cd;opacity:.8}
+
+section{padding:46px 16px}
+.h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:34px;text-align:center;color:#fff}
+.h2 .script{color:var(--gold);font-size:40px;display:block;line-height:.9}
+.lead{text-align:center;color:#e6c9cd;opacity:.85;margin:8px auto 22px;max-width:440px;font-size:14px;line-height:1.5}
+
+/* santa letter */
+.santa{background:radial-gradient(90% 70% at 50% 0%,#14301e 0%,#0d1d13 60%,#22030a 100%);position:relative;overflow:hidden}
+.lights{position:absolute;inset:0;background-image:radial-gradient(circle,#ffd98a 1.2px,transparent 2px);background-size:46px 38px;opacity:.35;pointer-events:none}
+.env{position:relative;width:min(340px,88vw);aspect-ratio:1.35;margin:10px auto 0;cursor:pointer}
+.env .back{position:absolute;inset:0;background:linear-gradient(160deg,#8d1230,#4a0716);border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.env .card{position:absolute;left:8%;right:8%;top:12%;bottom:10%;background:#fbf5ee;color:var(--ink);border-radius:4px;padding:16px 14px;text-align:center;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .3s;z-index:2;opacity:0}
+.env .card .script{font-size:30px;color:#3a0612}
+.env .card p{font-size:12.5px;line-height:1.45;margin-top:4px}
+.env .card small{display:block;margin-top:8px;letter-spacing:.3em;font-size:9px;color:var(--mut)}
+.env .front{position:absolute;inset:0;z-index:3;pointer-events:none}
+.env .flap{position:absolute;left:0;right:0;top:0;height:62%;transform-origin:top;transition:transform .6s;z-index:4}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .card{transform:translateY(-46%);opacity:1}
+.tap{display:block;text-align:center;margin-top:14px;font-size:12px;color:var(--gold);letter-spacing:.1em}
+.env.open + .tap{visibility:hidden}
+
+/* catalog */
+.catalog{background:var(--cream);color:var(--ink)}
+.catalog .h2{color:var(--wine)}
+.catalog .lead{color:var(--mut)}
+.tabs{position:sticky;top:58px;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;margin:0 -16px 16px;background:var(--cream);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;padding:10px 16px;border-radius:22px;border:1px solid #e3cfd2;font-size:14px;color:var(--wine);font-weight:500}
+.tab.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:900px;margin:0 auto}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+.cat-title{grid-column:1/-1;font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--wine);margin:14px 2px 0;display:flex;align-items:center;gap:10px}
+.cat-title:after{content:"";flex:1;height:1px;background:#e6d3d5}
+.card{background:#fff;border-radius:18px;overflow:hidden;border:1px solid #efe1e2;display:flex;flex-direction:column}
+.pic{position:relative;aspect-ratio:4/5;background:linear-gradient(180deg,#fff,#f6eaeb);display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pic::-webkit-scrollbar{display:none}
+.pic>*{flex:0 0 100%;scroll-snap-align:center;width:100%;height:100%;object-fit:cover}
+.pic svg{object-fit:contain;padding:10% 18%}
+.dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:4px;pointer-events:none}
+.dots i{width:5px;height:5px;border-radius:50%;background:rgba(92,10,29,.25)}.dots i.on{background:var(--wine)}
+.badge{position:absolute;top:10px;left:10px;background:var(--wine);color:var(--gold2);font-size:10px;letter-spacing:.12em;padding:4px 8px;border-radius:10px;font-weight:700}
+.info{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1}
+.info h3{font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.1;color:var(--wine2)}
+.info .sub{font-size:11.5px;color:var(--mut);margin-top:2px}
+.info .note{font-size:12px;color:#5b3d41;margin:6px 0 8px;line-height:1.35;flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.price{font-weight:700;font-size:15px;color:var(--wine)}
+.price.ask{font-size:11.5px;font-weight:500;color:var(--mut)}
+.vol{font-size:11px;color:var(--mut)}
+.add{margin-top:8px;width:100%;padding:12px;border-radius:12px;background:var(--wine);color:#fff;font-weight:700;font-size:14px}
+.step{margin-top:8px;display:flex;align-items:center;justify-content:space-between;border-radius:12px;background:#f4e6e8;overflow:hidden}
+.step button{width:44px;height:44px;font-size:22px;color:var(--wine);font-weight:700}
+.step b{color:var(--wine)}
+
+/* wholesale */
+.opt{background:linear-gradient(160deg,#5c0a1d,#22030a);text-align:center}
+.opt .box{max-width:460px;margin:0 auto;border:1px solid rgba(216,179,106,.4);border-radius:22px;padding:26px 18px}
+.opt ul{list-style:none;margin:14px 0 20px;color:#f0d9dc;font-size:14px;line-height:1.9}
+.opt li:before{content:"✦ ";color:var(--gold)}
+
+footer{padding:36px 16px 120px;text-align:center;background:var(--deep);color:#d9bcc0;font-size:14px;line-height:1.9;border-top:1px solid rgba(216,179,106,.2)}
+footer .script{font-size:44px;color:var(--gold2);line-height:1}
+footer a{color:var(--gold2)}
+
+/* cart bar */
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 18px;border-radius:30px;background:var(--wine2);border:1px solid var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.bar.show{display:flex}
+.bar .t{font-size:13px;color:#f0d9dc}.bar .t b{color:var(--gold2);font-size:15px}
+.bar .btn{padding:12px 18px}
+
+/* sheets */
+.sheet{position:fixed;inset:0;z-index:50;display:none}
+.sheet.show{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(15,1,5,.7)}
+.sheet .panel{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--cream);color:var(--ink);border-radius:24px 24px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom));animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.close{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;background:#f0e1e3;font-size:20px;color:var(--wine);z-index:2}
+.grab{width:44px;height:4px;border-radius:4px;background:#dcc5c8;margin:0 auto 12px}
+.pm .pic{border-radius:18px;max-width:420px;margin:0 auto;aspect-ratio:1}
+.pm h2{font-family:"Cormorant Garamond",serif;font-size:32px;color:var(--wine);margin-top:14px;line-height:1}
+.pm .sub{color:var(--mut);font-size:13px;margin-top:4px}
+.trait{display:grid;grid-template-columns:92px 1fr;gap:4px 12px;margin:16px 0;padding:14px;border-radius:14px;background:#fff;border:1px solid #efe1e2}
+.trait dt{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:18px;color:var(--ruby)}
+.trait dd{font-size:14px;padding-top:3px;color:#3e2327}
+.ci{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #ecdcdd}
+.ci .th{width:52px;height:64px;border-radius:10px;overflow:hidden;background:#f6eaeb;flex:0 0 auto}
+.ci .th>*{width:100%;height:100%;object-fit:cover}
+.ci .th svg{padding:6px 12px}
+.ci .n{flex:1;font-size:14px}.ci .n small{display:block;color:var(--mut)}
+.ci .step{margin:0;width:112px}.ci .step button{width:36px;height:36px;font-size:18px}
+.f{display:block;margin-top:12px;font-size:13px;color:var(--mut)}
+.f input,.f textarea{display:block;width:100%;margin-top:5px;padding:13px;border-radius:12px;border:1px solid #e0cdd0;background:#fff;font-size:16px;color:var(--ink)}
+.seg{display:flex;gap:8px;margin-top:6px}
+.seg button{flex:1;padding:12px;border-radius:12px;border:1px solid #e0cdd0;background:#fff;font-size:14px;color:var(--wine)}
+.seg button.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+.total{display:flex;justify-content:space-between;margin:16px 0 4px;font-size:16px}
+.send{width:100%;margin-top:12px;padding:16px;border-radius:16px;background:#1fa855;color:#fff;font-weight:700;font-size:16px;display:flex;justify-content:center;gap:8px;align-items:center}
+.tiny{font-size:11.5px;color:var(--mut);margin-top:8px;text-align:center}
+.empty{text-align:center;color:var(--mut);padding:30px 0}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#top"><span class="mono script">Jn</span><span><b id="sName">JANNATTI</b><small>premium · eco · care</small></span></a>
+  <a class="wa-top" id="waTop" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Написать</a>
+</header>
+
+<div class="hero" id="top">
+  <div id="petals"></div>
+  <div class="hero-bottle l" id="hb1"></div><div class="hero-bottle" id="hb2"></div>
+  <div class="ring"><span class="script">Jn</span><span>JANNATTI</span></div>
+  <h1>Уход, который<br><i>пахнет как духи</i></h1>
+  <p>Парфюмированные шампуни, гели и бальзамы по мотивам любимых ароматов. Шлейф остаётся на коже и волосах.</p>
+  <div class="btns"><a class="btn gold" href="#catalog">Выбрать аромат</a><a class="btn line" href="#gift">Подарочный бокс</a></div>
+</div>
+
+<div class="trio"><div><b>Premium</b><small>ароматы люкс-класса</small></div><div><b>Eco</b><small>мягкие формулы</small></div><div><b>Care</b><small>уход каждый день</small></div></div>
+
+<section class="santa" id="gift">
+  <div class="lights"></div>
+  <h2 class="h2"><span class="script">Dear Santa</span>подарок, который запомнят</h2>
+  <p class="lead">Соберите бокс из любимых ароматов: перевяжем лентой и вложим открытку с вашими словами.</p>
+  <div class="env" id="env">
+    <div class="back"></div>
+    <div class="card"><div class="script">Dear Santa</div><p>моё новогоднее желание:<br>быть той женщиной, которой я сама восхищаюсь</p><small>JANNATTI</small></div>
+    <svg class="flap" viewBox="0 0 100 62" preserveAspectRatio="none"><path d="M0 0H100L50 58Z" fill="#6e0c22"/><path d="M0 0L50 58L100 0" fill="none" stroke="#4a0716" stroke-width=".6"/></svg>
+    <svg class="front" viewBox="0 0 100 74" preserveAspectRatio="none"><path d="M0 74V8L50 46L100 8V74Z" fill="#7a0f24"/><g fill="#d8b36a"><circle cx="6" cy="68" r="1.3"/><circle cx="94" cy="68" r="1.3"/><circle cx="6" cy="14" r="1.3"/><circle cx="94" cy="14" r="1.3"/><circle cx="50" cy="69" r="1.3"/><circle cx="28" cy="69" r="1.1"/><circle cx="72" cy="69" r="1.1"/></g></svg>
+  </div>
+  <span class="tap">✦ нажмите на конверт ✦</span>
+  <div class="btns" style="margin-top:22px"><button class="btn gold" id="boxBtn">Собрать бокс</button></div>
+</section>
+
+<section class="catalog" id="catalog">
+  <h2 class="h2"><span class="script">Каталог</span>выберите свой аромат</h2>
+  <p class="lead">Нажмите на товар, чтобы увидеть ноты и характер аромата.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="opt" id="opt">
+  <div class="box">
+    <h2 class="h2"><span class="script">Оптом</span>для магазинов и салонов</h2>
+    <ul><li>Специальные оптовые цены</li><li>Отправка по всему Казахстану</li><li>Можно под вашу продажу и подарки</li></ul>
+    <a class="btn gold" id="waOpt" target="_blank" rel="noopener">Узнать оптовые цены</a>
+  </div>
+</section>
+
+<footer>
+  <div class="script">Jannatti</div>
+  <div id="fDel">Доставка по всему Казахстану</div>
+  <div>WhatsApp: <a id="fWa" target="_blank" rel="noopener"></a></div>
+  <div>Instagram: <a id="fIg" target="_blank" rel="noopener"></a></div>
+</footer>
+
+<div class="bar" id="bar"><div class="t"><span id="bCnt"></span><br><b id="bSum"></b></div><button class="btn gold" id="bOpen">Оформить</button></div>
+
+<div class="sheet" id="pSheet"><div class="bg"></div><div class="panel pm"><div class="grab"></div><button class="close">×</button><div id="pBody"></div></div></div>
+<div class="sheet" id="cSheet"><div class="bg"></div><div class="panel"><div class="grab"></div><button class="close">×</button>
+  <h2 class="serif" style="font-size:30px;color:var(--wine)">Ваш заказ</h2>
+  <div id="cList"></div>
+  <div id="cForm">
+    <label class="f">Ваше имя<input id="oName" autocomplete="name" placeholder="Например, Айгерим"></label>
+    <span class="f">Как получить</span>
+    <div class="seg" id="oWay"><button class="on" data-v="Доставка">Доставка</button><button data-v="Самовывоз">Самовывоз</button></div>
+    <label class="f" id="oCityL">Город и адрес<input id="oCity" placeholder="Город, улица, дом"></label>
+    <label class="f">Пожелание или текст открытки<textarea id="oNote" rows="2" placeholder="Необязательно"></textarea></label>
+    <div class="total"><span>Итого</span><b id="cSum"></b></div>
+    <button class="send" id="send">Отправить заказ в WhatsApp</button>
+    <p class="tiny" id="kaspi"></p>
+    <p class="tiny">Менеджер ответит в WhatsApp и подтвердит заказ и доставку.</p>
+  </div>
+</div></div>
+
+<script id="fallback" type="application/json">{"build": 1, "shop": {"name": "JANNATTI", "tagline": "Premium · Eco · Care", "wa": "77073895729", "phone": "+7 707 389 57 29", "ig": "jannatti.official_", "founder": "jr.__e", "delivery": "Доставка по всему Казахстану", "kaspi": ""}, "cats": [{"id": "box", "name": "Подарочные боксы"}, {"id": "sh", "name": "Шампуни"}, {"id": "gel", "name": "Гели для душа"}, {"id": "bal", "name": "Бальзамы"}], "p": [{"id": "box-3", "cat": "box", "name": "Подарочный бокс JANNATTI", "sub": "3 средства на выбор · лента · открытка", "notes": "Соберите сами: шампунь, гель, бальзам", "char": "Готовый подарок", "eff": "Красиво упакуем и подпишем открытку", "vol": "бокс", "price": 0, "tint": "#7a0f24", "top": true, "ph": []}, {"id": "sh-poison", "cat": "sh", "name": "Poison Girl", "sub": "по мотивам Dior", "notes": "Апельсиновый цвет, роза, ваниль", "char": "Сладкий, соблазнительный", "eff": "Вечерний сладкий аромат", "vol": "700 мл", "price": 0, "tint": "#8d1230", "top": true, "ph": []}, {"id": "sh-2", "cat": "sh", "name": "Шампунь (пример)", "sub": "название пришлёте", "notes": "—", "char": "—", "eff": "—", "vol": "700 мл", "price": 0, "tint": "#6d0d22", "ph": []}, {"id": "gel-1", "cat": "gel", "name": "Гель для душа (пример)", "sub": "название пришлёте", "notes": "—", "char": "—", "eff": "—", "vol": "700 мл", "price": 0, "tint": "#a3173a", "ph": []}, {"id": "gel-2", "cat": "gel", "name": "Гель для душа (пример)", "sub": "название пришлёте", "notes": "—", "char": "—", "eff": "—", "vol": "700 мл", "price": 0, "tint": "#5a0a1c", "ph": []}, {"id": "bal-1", "cat": "bal", "name": "Бальзам (пример)", "sub": "название пришлёте", "notes": "—", "char": "—", "eff": "—", "vol": "700 мл", "price": 0, "tint": "#7f1d2e", "ph": []}]}</script>
+<script>
+var D, cart = JSON.parse(localStorage.getItem('jn_cart') || '{}');
+function load(){
+  try{var x=new XMLHttpRequest();x.open('GET','data.json?t='+Date.now(),false);x.send();if(x.status==200)return JSON.parse(x.responseText)}catch(e){}
+  try{return JSON.parse(document.getElementById('fallback').textContent)}catch(e){return null}
+}
+D = load();
+var $ = function(s){return document.querySelector(s)};
+var fmt = function(n){return n.toLocaleString('ru-RU').replace(/,/g,' ')+' ₸'};
+var esc = function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+
+function bottle(t,l){
+  return '<svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g'+l+'" x1="0" x2="1"><stop offset="0" stop-color="'+t+'"/><stop offset=".45" stop-color="#fff" stop-opacity=".25"/><stop offset=".55" stop-color="'+t+'"/><stop offset="1" stop-color="#1a0207"/></linearGradient></defs>'+
+  '<rect x="44" y="6" width="34" height="7" rx="3" fill="#1d1d1f"/><rect x="47" y="12" width="6" height="16" fill="#1d1d1f"/><rect x="38" y="26" width="24" height="12" rx="3" fill="#222"/>'+
+  '<rect x="18" y="36" width="64" height="158" rx="14" fill="'+t+'"/><rect x="18" y="36" width="64" height="158" rx="14" fill="url(#g'+l+')" opacity=".6"/>'+
+  '<text x="50" y="76" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="11" letter-spacing="1.5" fill="#f1dca4">JANNATTI</text>'+
+  '<text x="50" y="130" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="48" fill="#d8b36a">J</text>'+
+  '<rect x="30" y="150" width="40" height=".6" fill="#d8b36a"/></svg>';
+}
+function giftbox(){
+  return '<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg"><rect x="22" y="62" width="116" height="84" rx="4" fill="#f4f1ee" stroke="#e2dcd6"/><rect x="16" y="46" width="128" height="22" rx="4" fill="#fff" stroke="#e2dcd6"/>'+
+  '<rect x="72" y="46" width="16" height="100" fill="#e3264f"/><rect x="22" y="94" width="116" height="12" fill="#e3264f" opacity=".9"/>'+
+  '<path d="M80 46C60 20 34 26 44 40 52 50 70 46 80 46ZM80 46C100 20 126 26 116 40 108 50 90 46 80 46Z" fill="#e3264f"/><circle cx="80" cy="45" r="6" fill="#b5153a"/>'+
+  '<text x="80" y="130" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="11" letter-spacing="2" fill="#7a0f24">JANNATTI</text></svg>';
+}
+function media(p,i){
+  if(p.ph&&p.ph.length) return p.ph.map(function(s){return '<img src="'+esc(s)+'" alt="'+esc(p.name)+'" loading="lazy" draggable="false">'}).join('');
+  return p.cat=='box'?giftbox():bottle(p.tint||'#7a0f24',p.id+(i||''));
+}
+function priceHtml(p){return p.price?'<span class="price">'+fmt(p.price)+'</span>':'<span class="price ask">цена по запросу</span>'}
+function ctrl(p){
+  var q=cart[p.id]||0;
+  return q?'<div class="step" data-id="'+p.id+'"><button data-d="-1">−</button><b>'+q+' шт</b><button data-d="1">+</button></div>'
+          :'<button class="add" data-add="'+p.id+'">В корзину</button>';
+}
+var cats=[],byId={};
+function render(){
+  var s=D.shop; $('#sName').textContent=s.name;
+  var wa='https://wa.me/'+s.wa; $('#waTop').href=wa; $('#waOpt').href=wa+'?text='+encodeURIComponent('Здравствуйте! Интересуют оптовые цены JANNATTI.');
+  $('#fWa').href=wa; $('#fWa').textContent=s.phone; $('#fIg').href='https://instagram.com/'+s.ig; $('#fIg').textContent='@'+s.ig; $('#fDel').textContent=s.delivery;
+  $('#kaspi').textContent=s.kaspi?('Оплата: '+s.kaspi):'';
+  D.p.forEach(function(p){byId[p.id]=p});
+  cats=D.cats.filter(function(c){return D.p.some(function(p){return p.cat==c.id&&!p.hidden})});
+  $('#tabs').innerHTML='<button class="tab on" data-c="">Все</button>'+cats.map(function(c){return '<button class="tab" data-c="'+c.id+'">'+esc(c.name)+'</button>'}).join('');
+  drawGrid('');
+  $('#hb1').innerHTML=bottle('#8d1230','h1');$('#hb2').innerHTML=bottle('#a3173a','h2');
+  updBar();
+}
+function drawGrid(c){
+  var h='';
+  cats.forEach(function(cat){
+    if(c&&cat.id!=c)return;
+    var ps=D.p.filter(function(p){return p.cat==cat.id&&!p.hidden}).sort(function(a,b){return (b.top?1:0)-(a.top?1:0)});
+    h+='<div class="cat-title">'+esc(cat.name)+'</div>';
+    ps.forEach(function(p){
+      h+='<div class="card" data-open="'+p.id+'"><div class="pic">'+media(p)+'</div>'+
+        '<div class="info"><h3>'+esc(p.name)+'</h3><div class="sub">'+esc(p.sub||'')+'</div><div class="note">'+esc(p.notes&&p.notes!='—'?p.notes:'')+'</div>'+
+        '<div class="row">'+priceHtml(p)+'<span class="vol">'+esc(p.vol||'')+'</span></div><div class="ctl">'+ctrl(p)+'</div></div></div>';
+    });
+  });
+  $('#grid').innerHTML=h;
+  // badges + dots
+  [].forEach.call(document.querySelectorAll('#grid .card'),function(el){
+    var p=byId[el.dataset.open],pic=el.querySelector('.pic');
+    var wrap=document.createElement('div');wrap.style.position='relative';pic.parentNode.insertBefore(wrap,pic);wrap.appendChild(pic);
+    if(p.top){var b=document.createElement('span');b.className='badge';b.textContent='ХИТ';wrap.appendChild(b)}
+    addDots(wrap,pic);
+  });
+}
+function addDots(wrap,pic){
+  var n=pic.children.length;if(n<2)return;
+  var d=document.createElement('div');d.className='dots';d.innerHTML=Array(n+1).join('<i></i>');wrap.appendChild(d);d.children[0].className='on';
+  pic.addEventListener('scroll',function(){var k=Math.round(pic.scrollLeft/pic.clientWidth);[].forEach.call(d.children,function(x,j){x.className=j==k?'on':''})},{passive:true});
+}
+function save(){localStorage.setItem('jn_cart',JSON.stringify(cart))}
+function setQ(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();refreshCtl(id);updBar();if($('#cSheet').classList.contains('show'))drawCart()}
+function refreshCtl(id){
+  [].forEach.call(document.querySelectorAll('[data-open="'+id+'"] .ctl, #pBody .ctl'),function(c){if(c.closest('#pBody')&&cur!=id)return;c.innerHTML=ctrl(byId[id])});
+}
+function totals(){var c=0,s=0,ask=false;for(var k in cart){var p=byId[k];if(!p)continue;c+=cart[k];s+=cart[k]*(p.price||0);if(!p.price)ask=true}return{c:c,s:s,ask:ask}}
+function updBar(){var t=totals();$('#bar').classList.toggle('show',t.c>0);$('#bCnt').textContent=t.c+' шт в корзине';$('#bSum').textContent=t.s?fmt(t.s)+(t.ask?' + уточнить':''):'цену уточним'}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('[data-add]');if(a){e.stopPropagation();setQ(a.dataset.add,1);return}
+  var st=e.target.closest('.step button');if(st){e.stopPropagation();setQ(st.parentNode.dataset.id,+st.dataset.d);return}
+  var o=e.target.closest('[data-open]');if(o&&!e.target.closest('.ctl')){openP(o.dataset.open);return}
+  var t=e.target.closest('.tab');if(t){[].forEach.call(document.querySelectorAll('.tab'),function(x){x.classList.toggle('on',x==t)});drawGrid(t.dataset.c);return}
+});
+document.addEventListener('contextmenu',function(e){if(!e.target.closest('input,textarea'))e.preventDefault()});
+document.addEventListener('dragstart',function(e){e.preventDefault()});
+
+var cur=null;
+function openP(id){
+  var p=byId[id];cur=id;
+  var tr=[['Ноты',p.notes],['Характер',p.char],['Эффект',p.eff]].filter(function(x){return x[1]&&x[1]!='—'});
+  $('#pBody').innerHTML='<div style="position:relative"><div class="pic">'+media(p,'m')+'</div></div><h2>'+esc(p.name)+'</h2><div class="sub">'+esc(p.sub||'')+' · '+esc(p.vol||'')+'</div>'+
+    (tr.length?'<dl class="trait">'+tr.map(function(x){return '<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>'}).join('')+'</dl>':'<div style="height:14px"></div>')+
+    '<div class="row">'+priceHtml(p)+'</div><div class="ctl">'+ctrl(p)+'</div>';
+  var w=$('#pBody').firstChild;addDots(w,w.firstChild);
+  show('pSheet');
+}
+function drawCart(){
+  var h='';for(var k in cart){var p=byId[k];if(!p)continue;
+    h+='<div class="ci"><div class="th">'+(p.ph&&p.ph.length?'<img src="'+esc(p.ph[0])+'" draggable="false">':(p.cat=='box'?giftbox():bottle(p.tint||'#7a0f24','c'+k)))+'</div><div class="n">'+esc(p.name)+'<small>'+esc(p.vol||'')+' · '+(p.price?fmt(p.price):'цена по запросу')+'</small></div><div class="step" data-id="'+k+'"><button data-d="-1">−</button><b>'+cart[k]+'</b><button data-d="1">+</button></div></div>'}
+  $('#cList').innerHTML=h||'<div class="empty">Корзина пуста</div>';
+  $('#cForm').style.display=h?'':'none';
+  var t=totals();$('#cSum').textContent=t.s?fmt(t.s)+(t.ask?' + уточнить':''):'уточнит менеджер';
+}
+$('#oWay').onclick=function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.classList.toggle('on',x==b)});$('#oCityL').style.display=b.dataset.v=='Доставка'?'':'none'};
+$('#send').onclick=function(){
+  var nm=$('#oName').value.trim();if(!nm){$('#oName').focus();$('#oName').style.borderColor='#c0263f';return}
+  var way=$('#oWay .on').dataset.v,L=['Здравствуйте! Заказ с сайта JANNATTI:',''],i=1;
+  for(var k in cart){var p=byId[k];if(!p)continue;L.push(i+++'. '+p.name+(p.sub?' ('+p.sub+')':'')+', '+p.vol+' × '+cart[k]+(p.price?' = '+fmt(p.price*cart[k]):''))}
+  var t=totals();L.push('','Итого: '+(t.s?fmt(t.s)+(t.ask?' + уточнить цену':''):'уточнить цену'),'Имя: '+nm,'Получение: '+way+(way=='Доставка'&&$('#oCity').value.trim()?', '+$('#oCity').value.trim():''));
+  if($('#oNote').value.trim())L.push('Пожелание: '+$('#oNote').value.trim());
+  window.open('https://wa.me/'+D.shop.wa+'?text='+encodeURIComponent(L.join('\n')),'_blank');
+};
+$('#bOpen').onclick=function(){drawCart();show('cSheet')};
+$('#boxBtn').onclick=function(){var b=D.p.find(function(p){return p.cat=='box'&&!p.hidden});if(b)openP(b.id);else location.hash='catalog'};
+$('#env').onclick=function(){this.classList.toggle('open')};
+
+// sheets + back button
+var openSheet=null;
+function show(id){if(openSheet&&openSheet!=id){$('#'+openSheet).classList.remove('show')}else if(!openSheet){history.pushState({s:1},'')}openSheet=id;$('#'+id).classList.add('show');document.body.style.overflow='hidden'}
+function hide(){if(!openSheet)return;$('#'+openSheet).classList.remove('show');openSheet=null;cur=null;document.body.style.overflow=''}
+window.addEventListener('popstate',hide);
+[].forEach.call(document.querySelectorAll('.sheet .bg,.sheet .close'),function(x){x.onclick=function(){history.back()}});
+
+// petals (light)
+(function(){var w=$('#petals'),n=window.innerWidth<600?7:12;for(var i=0;i<n;i++){var p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'%';p.style.setProperty('--dx',(Math.random()*120-60)+'px');p.style.animationDuration=(9+Math.random()*8)+'s';p.style.animationDelay=(-Math.random()*15)+'s';p.style.transform='scale('+(.6+Math.random()*.7)+')';w.appendChild(p)}})();
+
+if(D)render();
+</script>
+</body>
+</html>
