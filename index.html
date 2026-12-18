@@ -121,6 +121,12 @@ section{padding:46px 16px}
 .vid.play .pl{display:none}
 .vid figcaption{position:absolute;left:10px;right:10px;bottom:10px;font-size:13px;color:#fff;text-align:left;pointer-events:none}
 .vid.play figcaption{display:none}
+/* wide card */
+.card.wide{flex-direction:row;grid-column:1/-1}
+.card.wide .pw{flex:0 0 46%}
+.card.wide .info{justify-content:center}
+.card.wide .note{flex:0 0 auto}
+.card.wide .pic{height:100%}
 /* wholesale */
 .pl-t{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:14px;color:#f0d9dc}
 .pl-t td{padding:9px 4px;border-bottom:1px solid rgba(216,179,106,.2);text-align:left}
@@ -297,22 +303,22 @@ function render(){
   updBar();
 }
 function drawGrid(c){
-  var h='';
+  var h='',list=[];
   cats.forEach(function(cat){
     if(c&&cat.id!=c)return;
-    var ps=D.p.filter(function(p){return p.cat==cat.id&&!p.hidden}).sort(function(a,b){return (b.top?1:0)-(a.top?1:0)});
-    h+='<div class="cat-title">'+esc(cat.name)+'</div>';
-    ps.forEach(function(p){
-      h+='<div class="card" data-open="'+p.id+'"><div class="pic">'+media(p,'',1)+'</div>'+
-        '<div class="info"><h3>'+esc(p.name)+'</h3><div class="sub">'+esc(p.sub||'')+'</div><div class="note">'+esc(p.notes&&p.notes!='—'?p.notes:'')+'</div>'+
-        '<div class="row">'+priceHtml(p)+'<span class="vol">'+esc(p.vol||'')+'</span></div><div class="ctl">'+ctrl(p)+'</div></div></div>';
-    });
+    D.p.filter(function(p){return p.cat==cat.id&&!p.hidden}).sort(function(a,b){return (b.top?1:0)-(a.top?1:0)}).forEach(function(p){list.push(p)});
+  });
+  list.forEach(function(p,i){
+    var wide=(i==list.length-1&&list.length%2==1);
+    h+='<div class="card'+(wide?' wide':'')+'" data-open="'+p.id+'"><div class="pic">'+media(p,'',1)+'</div>'+
+      '<div class="info"><h3>'+esc(p.name)+'</h3><div class="sub">'+esc(p.sub||'')+'</div><div class="note">'+esc(p.notes&&p.notes!='—'?p.notes:'')+'</div>'+
+      '<div class="row">'+priceHtml(p)+'<span class="vol">'+esc(p.vol||'')+'</span></div><div class="ctl">'+ctrl(p)+'</div></div></div>';
   });
   $('#grid').innerHTML=h;
   // badges + dots
   [].forEach.call(document.querySelectorAll('#grid .card'),function(el){
     var p=byId[el.dataset.open],pic=el.querySelector('.pic');
-    var wrap=document.createElement('div');wrap.style.position='relative';pic.parentNode.insertBefore(wrap,pic);wrap.appendChild(pic);
+    var wrap=document.createElement('div');wrap.className='pw';wrap.style.position='relative';pic.parentNode.insertBefore(wrap,pic);wrap.appendChild(pic);
     if(p.top){var b=document.createElement('span');b.className='badge';b.textContent='ХИТ';wrap.appendChild(b)}
     addDots(wrap,pic);
   });
