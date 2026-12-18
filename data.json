@@ -1,5 +1,5 @@
 {
- "build": 2,
+ "build": 3,
  "shop": {
   "name": "JANNATTI",
   "tagline": "Premium · Eco · Care",
@@ -8,7 +8,8 @@
   "ig": "jannatti.official_",
   "founder": "jr.__e",
   "delivery": "Доставка по всему Казахстану",
-  "kaspi": ""
+  "kaspi": "",
+  "optNote": "Минимальный оптовый заказ: 2 коробки. В коробке 12 шт, то есть от 24 шт."
  },
  "cats": [
   {
