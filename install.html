@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a0207">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Jannatti админка">
+<link rel="icon" href="icon-192.png">
+<title>JANNATTI — установить админку</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#1a0207;color:#fbf5ee;padding:20px 16px 40px}
+.w{max-width:560px;margin:0 auto}
+h1{font-size:26px;margin:6px 0 4px}
+.lead{color:#b99ea3;margin-bottom:18px}
+.card{background:#2a0610;border:1px solid #4a1824;border-radius:18px;padding:18px;margin:14px 0}
+.card h2{font-size:20px;margin-bottom:6px}
+.card p{color:#e6c9cd;font-size:15px;margin:6px 0}
+.big{display:flex;align-items:center;justify-content:center;width:100%;min-height:68px;margin-top:14px;border:0;border-radius:14px;background:#d8b36a;color:#2a0610;font:700 19px system-ui,sans-serif;cursor:pointer;text-decoration:none;text-align:center;padding:10px}
+.big:disabled{opacity:.6}
+.sec{background:#431623;color:#fbf5ee;min-height:52px;font-size:16px}
+.bar{height:10px;background:#431623;border-radius:5px;overflow:hidden;margin-top:14px;display:none}
+.bar i{display:block;height:100%;width:0;background:#d8b36a;transition:width .15s}
+#zs,#is{margin-top:10px;font-size:14px;min-height:20px;color:#b99ea3}
+.ok{color:#7fcf8a!important}.err{color:#e0645c!important}
+.st{display:flex;gap:12px;align-items:flex-start;margin:12px 0;font-size:16px;line-height:1.45}.st>b{flex:none;width:32px;height:32px;border-radius:50%;background:#d8b36a;color:#2a0610;display:grid;place-items:center;font-size:16px}#guide{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88)}.g-in{position:absolute;left:16px;right:16px;top:12vh;color:#fff}.g-x{position:absolute;right:0;top:-44px;width:40px;height:40px;border-radius:50%;border:0;background:#431623;color:#fff;font-size:18px}.g-t{font:800 24px system-ui,sans-serif;margin-bottom:18px}.g-s{display:flex;gap:12px;align-items:flex-start;margin:14px 0;font-size:18px;line-height:1.4}.g-s>b{flex:none;width:34px;height:34px;border-radius:50%;background:#d8b36a;color:#2a0610;display:grid;place-items:center}.g-n{color:#b99ea3;font-size:14px;margin-top:22px}.arrow{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 8px);text-align:center;font-size:56px;color:#d8b36a;animation:bn 1s infinite}.arrow.top{bottom:auto;top:8px;text-align:right;padding-right:22px;display:none}@keyframes bn{50%{transform:translateY(12px)}}.ic{display:inline-flex;vertical-align:middle;padding:2px 6px;border:1px solid #7a4452;border-radius:8px;color:#d8b36a}
+ol{margin:8px 0 4px 22px;color:#e6c9cd;font-size:15px}li{margin:5px 0}
+a{color:#d8b36a}
+</style>
+</head>
+<body><div class="w">
+<h1>Админка на телефон</h1>
+<p class="lead">Установите управление магазином JANNATTI как приложение.</p>
+
+<div class="card" id="c-and"><h2>Приложение «Jannatti»</h2>
+<p>Значок «Jannatti» появится на главном экране телефона. Нажали на него, и сразу открывается админка магазина.</p>
+<button class="big" id="inst">Установить админку на телефон</button>
+<div id="is"></div>
+<div id="manual" hidden><ol><li>Нажмите меню браузера: три точки в правом верхнем углу.</li><li>Выберите «Установить приложение» или «Добавить на главный экран».</li><li>Подтвердите. Значок появится на экране.</li></ol></div></div>
+
+<div class="card" id="c-ios" hidden><h2>Приложение «Jannatti»</h2>
+<p>Значок «Jannatti» появится на главном экране телефона. Нажали на него, и сразу открывается админка магазина.</p>
+<button class="big" id="iinst">Установить админку на телефон</button>
+<div id="inapp" hidden style="margin-top:12px;padding:12px;border-radius:12px;background:#3a1218;color:#f0b4ac;font-size:14px">Ссылка открыта внутри другого приложения (Telegram, Instagram, WhatsApp), оттуда установить нельзя. Нажмите кнопку ниже, откройте ссылку в Safari и нажмите «Установить» там.</div>
+<button class="big sec" id="copy" hidden>Скопировать ссылку для Safari</button><div id="cs"></div></div>
+<div id="guide" hidden><div class="g-in"><button class="g-x" id="gx" aria-label="Закрыть">✕</button>
+<p class="g-t">Два нажатия, и значок на экране</p>
+<div class="g-s"><b>1</b><span>Нажмите <span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></span> «Поделиться» (кнопка, на которую показывает стрелка)</span></div>
+<div class="g-s"><b>2</b><span>В меню выберите <b style="display:inline;background:none;color:#fff;width:auto;height:auto">«На экран “Домой”»</b>, потом «Добавить»</span></div>
+<p class="g-n">Apple не разрешает сайтам ставить значок одной кнопкой, это можно сделать только так.</p></div>
+<div id="arrow-b" class="arrow">⬇</div><div id="arrow-t" class="arrow top">⬆</div></div>
+
+<a class="big sec" href="admin.html">Открыть админку</a>
+<a class="big sec" href="./" style="margin-top:10px">Открыть сайт</a>
+</div>
+<script>
+const $=s=>document.querySelector(s),ua=navigator.userAgent;
+const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const inapp=/FBAN|FBAV|Instagram|Telegram|WhatsApp|Line\/|MiuiBrowser|; wv\)|GSA\//i.test(ua);
+// открыто как установленное приложение: сразу в админку
+if(navigator.standalone||matchMedia("(display-mode: standalone)").matches){location.replace("admin.html")}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(ios){$("#c-and").hidden=true;$("#c-ios").hidden=false;if(inapp){$("#inapp").hidden=false;$("#copy").hidden=false}}
+const ipad=/iPad/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),chromeios=/CriOS|FxiOS|EdgiOS/.test(ua);
+$("#iinst").onclick=()=>{if(inapp){$("#cs").textContent="Откройте ссылку в Safari: нажмите «Скопировать ссылку» ниже.";$("#copy").hidden=false;return}
+  const top=ipad||chromeios;$("#arrow-b").style.display=top?"none":"block";$("#arrow-t").style.display=top?"block":"none";$("#guide").hidden=false};
+$("#gx").onclick=()=>{$("#guide").hidden=true};
+let dp=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e});
+addEventListener("appinstalled",()=>{$("#is").className="ok";$("#is").textContent="Готово! Значок «Jannatti» уже на главном экране."});
+$("#inst").onclick=async()=>{
+  if(dp){dp.prompt();const r=await dp.userChoice;dp=null;$("#is").textContent=r.outcome==="accepted"?"Устанавливаю…":"Установка отменена. Можно нажать ещё раз.";return}
+  const and=/Android/.test(ua),chrome=/Chrome\//.test(ua)&&!/SamsungBrowser|OPR|Edg|; wv\)/.test(ua);
+  if(and&&(!chrome||inapp)){const u=location.href.split("#")[0].replace(/^https?:\/\//,"");$("#is").textContent="Открываю в Chrome…";location.href="intent://"+u+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(location.href)+";end";return}
+  $("#manual").hidden=false;$("#is").textContent=inapp?"Откройте эту ссылку в Chrome (кнопка меню, «Открыть в браузере»), затем нажмите кнопку ещё раз. Или сделайте так:":"Браузер не показал окно установки сам. Сделайте так:";
+};
+$("#copy").onclick=async()=>{const u=location.href.split("#")[0];try{await navigator.clipboard.writeText(u);$("#cs").className="ok";$("#cs").textContent="Ссылка скопирована. Откройте Safari и вставьте её в адресную строку."}catch(e){$("#cs").textContent=u}};
+</script>
+</body></html>
