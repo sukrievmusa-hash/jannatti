@@ -61,7 +61,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold)}texta
 <script>
 const $=s=>document.querySelector(s),root=$("#root");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
-const FILE="data.json";
+const FILE="data.json";const LIST=/[?&]list=1/.test(location.search);
 let cfg=null;try{cfg=JSON.parse(localStorage.getItem("jn_gh"))}catch{}
 function guessRepo(){const h=location.hostname,seg=location.pathname.split("/").filter(Boolean)[0];if(h.endsWith(".github.io"))return{owner:h.split(".")[0],repo:seg&&!seg.endsWith(".html")?seg:h};return{owner:"sukrievmusa-hash",repo:"jannatti"}}
 const api=(path,opt={})=>fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/${path}`,{...opt,headers:{Authorization:"Bearer "+cfg.token,Accept:"application/vnd.github+json",...(opt.body?{"Content-Type":"application/json"}:{})}});
@@ -90,7 +90,7 @@ function loginView(err=""){
     try{
       const r=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}/contents/${FILE}?ref=main`,{headers:{Authorization:"Bearer "+c.token,Accept:"application/vnd.github+json"}});
       if(!r.ok)throw new Error(r.status===401?"Неверный ключ доступа":r.status===404?"Не найден репозиторий или файл данных (проверьте права ключа)":"Ошибка GitHub "+r.status);
-      localStorage.setItem("jn_gh",JSON.stringify(c));cfg=c;start();
+      localStorage.setItem("jn_gh",JSON.stringify(c));cfg=c;if(LIST)start();else location.replace("./?admin=1");
     }catch(e){cfg=c;loginView(e.message)}
   };
 }
@@ -109,7 +109,7 @@ const find=id=>D.p.find(p=>p.id===id);
 function mark(){dirty=true;const b=$("#save");if(b)b.disabled=false;setSt("Есть несохранённые изменения")}
 function setSt(t,c=""){const e=$("#st");if(e){e.textContent=t;e.className=c}}
 function view(){
-  root.innerHTML=`<header><div class="wrap"><h1>Админка JANNATTI</h1><a class="btn sm sec" href="./" target="_blank">Сайт</a><a class="btn sm sec" href="install.html">Приложение</a><button class="btn sm sec" id="out">Выйти</button></div>
+  root.innerHTML=`<header><div class="wrap"><h1>Админка JANNATTI</h1><a class="btn sm sec" href="./?admin=1">Редактор на сайте</a><button class="btn sm sec" id="out">Выйти</button></div>
   <div class="tabs"><button data-t="p">Товары</button><button data-t="shop">Контакты и опт</button><button data-t="help">Помощь</button></div></header>
   <div class="wrap" id="body"></div>
   <div class="bar"><div class="in"><div id="st"></div><button class="btn" id="save" ${dirty?"":"disabled"}>Сохранить на сайт</button></div></div>`;
@@ -228,7 +228,7 @@ async function save(){
 }
 window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-if(cfg&&cfg.token)start();else loginView();
+if(cfg&&cfg.token){if(LIST)start();else location.replace("./?admin=1")}else loginView();
 </script>
 </body>
 </html>

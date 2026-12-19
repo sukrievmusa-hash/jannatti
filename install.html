@@ -57,7 +57,7 @@ a{color:#d8b36a}
 <p class="g-n">Apple не разрешает сайтам ставить значок одной кнопкой, это можно сделать только так.</p></div>
 <div id="arrow-b" class="arrow">⬇</div><div id="arrow-t" class="arrow top">⬆</div></div>
 
-<a class="big sec" href="admin.html">Открыть админку</a>
+<a class="big sec" href="./?admin=1">Открыть редактор сайта</a>
 <a class="big sec" href="./" style="margin-top:10px">Открыть сайт</a>
 </div>
 <script>
@@ -65,7 +65,7 @@ const $=s=>document.querySelector(s),ua=navigator.userAgent;
 const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const inapp=/FBAN|FBAV|Instagram|Telegram|WhatsApp|Line\/|MiuiBrowser|; wv\)|GSA\//i.test(ua);
 // открыто как установленное приложение: сразу в админку
-if(navigator.standalone||matchMedia("(display-mode: standalone)").matches){location.replace("admin.html")}
+if(navigator.standalone||matchMedia("(display-mode: standalone)").matches){location.replace("./?admin=1")}
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 if(ios){$("#c-and").hidden=true;$("#c-ios").hidden=false;if(inapp){$("#inapp").hidden=false;$("#copy").hidden=false}}
 const ipad=/iPad/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),chromeios=/CriOS|FxiOS|EdgiOS/.test(ua);

@@ -190,15 +190,15 @@ footer a{color:var(--gold2)}
   <div id="petals"></div>
   <div class="script" style="font-size:44px;color:var(--gold2);line-height:1;margin-bottom:6px">Jannatti</div>
 
-  <h1>Уход, который<br><i>пахнет как духи</i></h1>
-  <p>Парфюмированные шампуни, гели и бальзамы по мотивам любимых ароматов. Шлейф остаётся на коже и волосах.</p>
+  <h1><span data-t="h1a">Уход, который</span><br><i data-t="h1b">пахнет как духи</i></h1>
+  <p data-t="hp">Парфюмированные шампуни, гели и бальзамы по мотивам любимых ароматов. Шлейф остаётся на коже и волосах.</p>
   <div class="btns"><a class="btn gold" href="#catalog">Выбрать аромат</a><a class="btn line" href="#gift">Подарочный бокс</a></div>
 </div>
 
-<div class="trio"><div><b>Premium</b><small>ароматы люкс-класса</small></div><div><b>Eco</b><small>мягкие формулы</small></div><div><b>Care</b><small>уход каждый день</small></div></div>
+<div class="trio"><div><b data-t="t1">Premium</b><small data-t="t2">ароматы люкс-класса</small></div><div><b data-t="t3">Eco</b><small data-t="t4">мягкие формулы</small></div><div><b data-t="t5">Care</b><small data-t="t6">уход каждый день</small></div></div>
 
 
-<section class="vsec"><h2 class="h2" style="font-size:28px"><span class="script">Смотрите</span>как мы собираем подарки</h2>
+<section class="vsec"><h2 class="h2" style="font-size:28px"><span class="script" data-t="v1">Смотрите</span><span data-t="v2">как мы собираем подарки</span></h2>
   <div class="vids" id="vids" style="margin-top:0">
     <figure class="vid"><video src="vid/box.mp4" poster="vid/box.webp" preload="none" playsinline muted loop></video><div class="pl"><i>▶</i></div><figcaption>Как мы собираем бокс</figcaption></figure>
     <figure class="vid"><video src="vid/gel.mp4" poster="vid/gel.webp" preload="none" playsinline muted loop></video><div class="pl"><i>▶</i></div><figcaption>Гели в деле</figcaption></figure>
@@ -207,16 +207,16 @@ footer a{color:var(--gold2)}
 </section>
 
 <section class="catalog" id="catalog">
-  <h2 class="h2"><span class="script">Каталог</span>выберите свой аромат</h2>
-  <p class="lead">Нажмите на товар, чтобы увидеть ноты и характер аромата.</p>
+  <h2 class="h2"><span class="script" data-t="c1">Каталог</span><span data-t="c2">выберите свой аромат</span></h2>
+  <p class="lead" data-t="c3">Нажмите на товар, чтобы увидеть ноты и характер аромата.</p>
   <div class="tabs" id="tabs"></div>
   <div class="grid" id="grid"></div>
 </section>
 
 <section class="santa" id="gift">
   <div class="lights"></div>
-  <h2 class="h2"><span class="script">Dear Santa</span>подарок, который запомнят</h2>
-  <p class="lead">Соберите бокс из любимых ароматов: перевяжем лентой и вложим открытку с вашими словами.</p>
+  <h2 class="h2"><span class="script" data-t="g1">Dear Santa</span><span data-t="g2">подарок, который запомнят</span></h2>
+  <p class="lead" data-t="g3">Соберите бокс из любимых ароматов: перевяжем лентой и вложим открытку с вашими словами.</p>
   <div class="env" id="env">
     <div class="back"></div>
     <div class="card"><div class="script">Dear Santa</div><p>моё новогоднее желание:<br>быть той женщиной, которой я сама восхищаюсь</p><small>JANNATTI</small></div>
@@ -229,7 +229,7 @@ footer a{color:var(--gold2)}
 
 <section class="opt" id="opt">
   <div class="box">
-    <h2 class="h2"><span class="script">Оптом</span>цены для магазинов и корпоративных заказов</h2>
+    <h2 class="h2"><span class="script" data-t="o1">Оптом</span><span data-t="o2">цены для магазинов и корпоративных заказов</span></h2>
     <table class="pl-t" id="optT"></table><p class="optn" id="optN"></p><ul><li>Отправка по всему Казахстану</li><li>Корпоративные заказы и подарочные боксы</li></ul>
     <a class="btn gold" id="waOpt" target="_blank" rel="noopener">Заказать оптом</a>
   </div>
@@ -263,6 +263,7 @@ footer a{color:var(--gold2)}
 
 <script id="fallback" type="application/json">{"build": 5, "shop": {"name": "JANNATTI", "tagline": "Premium · Eco · Care", "wa": "77073895729", "phone": "+7 707 389 57 29", "ig": "jannatti.official_", "founder": "jr.__e", "delivery": "Доставка по всему Казахстану", "kaspi": "", "optNotes": ["Оптовая цена на гели начинается от 20 шт.", "Бокс (шампунь + бальзам + гель для душа): 10 000 ₸ при заказе от 10 шт.", "Принимаем корпоративные заказы."]}, "cats": [{"id": "box", "name": "Подарочные боксы"}, {"id": "sh", "name": "Шампуни"}, {"id": "gel", "name": "Гели для душа"}, {"id": "bal", "name": "Бальзамы"}], "p": [{"id": "box-1", "cat": "box", "name": "Подарочный бокс JANNATTI", "sub": "шампунь + бальзам + гель для душа", "notes": "Шампунь и бальзам против выпадения, гель на выбор", "char": "Красиво упакуем: лента, открытка, фирменная визитка", "eff": "Готовый подарок, который запомнят", "vol": "бокс", "price": 10000, "opt": 0, "ph": ["img/box2.webp", "img/box1.webp"], "top": true, "min": 10}, {"id": "gel-poison", "cat": "gel", "name": "Гель для душа Poison Girl, Dior", "sub": "парфюмированный", "notes": "Цветок апельсина, роза, ваниль", "char": "Сладкий, соблазнительный", "eff": "Вечерний сладкий аромат", "vol": "800 мл", "price": 4000, "opt": 2000, "ph": ["img/poison1.webp", "img/poison2.webp"], "top": true}, {"id": "gel-nina", "cat": "gel", "name": "Гель для душа Nina, Nina Ricci", "sub": "парфюмированный", "notes": "Яблоко, лайм, ваниль, кедр", "char": "Игривый, фруктовый", "eff": "Лёгкий сладкий аромат на каждый день", "vol": "800 мл", "price": 4000, "opt": 2000, "ph": ["img/nina1.webp", "img/nina2.webp"]}, {"id": "gel-si", "cat": "gel", "name": "Гель для душа Sì, Giorgio Armani", "sub": "парфюмированный", "notes": "Чёрная смородина, фрезия, ваниль, пачули", "char": "Тёплый, элегантный", "eff": "Уверенный сладкий шлейф", "vol": "800 мл", "price": 4000, "opt": 2000, "ph": ["img/si1.webp", "img/si2.webp"]}, {"id": "gel-silk", "cat": "gel", "name": "Гель для душа Silk Blossom, Jo Malone", "sub": "парфюмированный", "notes": "Цветы, пион, мускус", "char": "Нежный, шелковистый", "eff": "Чистый цветочный аромат", "vol": "800 мл", "price": 4000, "opt": 2000, "ph": ["img/silk1.webp", "img/silk2.webp", "img/silk3.webp"]}, {"id": "gel-metal", "cat": "gel", "name": "Гель для душа Metallique, Tom Ford", "sub": "парфюмированный", "notes": "Белые цветы, магнолия, мускус", "char": "Чистый, свежий, с металлическим блеском", "eff": "Дорогой лёгкий аромат", "vol": "800 мл", "price": 4000, "opt": 2000, "ph": ["img/metal1.webp"]}, {"id": "sh-1", "cat": "sh", "name": "Шампунь против выпадения волос", "sub": "с золотой «J» на этикетке", "notes": "—", "char": "Против выпадения волос", "eff": "Укрепляет и ухаживает за волосами", "vol": "500 мл", "price": 4000, "opt": 3000, "ph": ["img/sh3.webp", "img/sh1.webp"]}, {"id": "bal-1", "cat": "bal", "name": "Бальзам против выпадения волос", "sub": "кондиционер для волос", "notes": "—", "char": "Против выпадения волос", "eff": "Мягкий уход после шампуня", "vol": "500 мл", "price": 4000, "opt": 3000, "ph": ["img/bal2.webp", "img/bal1.webp"]}]}</script>
 <script>
+window.EDIT=/[?&]admin=1/.test(location.search);
 var D, cart = JSON.parse(localStorage.getItem('jn_cart') || '{}');
 D = (function(){try{return JSON.parse(document.getElementById('fallback').textContent)}catch(e){return null}})();
 var $ = function(s){return document.querySelector(s)};
@@ -301,23 +302,28 @@ function render(){
   $('#fWa').href=wa; $('#fWa').textContent=s.phone; $('#fIg').href='https://instagram.com/'+s.ig; $('#fIg').textContent='@'+s.ig; $('#fDel').textContent=s.delivery;
   $('#kaspi').textContent=s.kaspi?('Оплата: '+s.kaspi):'';
   D.p.forEach(function(p){byId[p.id]=p});
-  cats=D.cats.filter(function(c){return D.p.some(function(p){return p.cat==c.id&&!p.hidden})});
+  cats=D.cats.filter(function(c){return D.p.some(function(p){return p.cat==c.id&&(!p.hidden||window.EDIT)})});
   $('#tabs').innerHTML='<button class="tab on" data-c="">Все</button>'+cats.map(function(c){return '<button class="tab" data-c="'+c.id+'">'+esc(c.name)+'</button>'}).join('');
   drawGrid('');
   
-  $('#optT').innerHTML=D.p.filter(function(p){return p.opt&&!p.hidden}).map(function(p){return '<tr><td>'+esc(p.name)+' · '+esc(p.vol)+'</td><td><s>'+fmt(p.price)+'</s><b>'+fmt(p.opt)+'</b></td></tr>'}).join('');
-  $('#optN').innerHTML=(s.optNotes||[]).map(esc).join('<br>');$('#optN').style.display=(s.optNotes||[]).length?'':'none';
+  drawOpt();applyTexts();
   updBar();
 }
+function drawOpt(){
+  var s=D.shop;
+  $('#optT').innerHTML=D.p.filter(function(p){return p.opt&&(!p.hidden||window.EDIT)}).map(function(p){return '<tr><td>'+esc(p.name)+' · '+esc(p.vol)+'</td><td><s>'+fmt(p.price)+'</s><b>'+fmt(p.opt)+'</b></td></tr>'}).join('');
+  $('#optN').innerHTML=(s.optNotes||[]).map(esc).join('<br>');$('#optN').style.display=(s.optNotes||[]).length?'':'none';
+}
+function applyTexts(){var t=D.texts||{};[].forEach.call(document.querySelectorAll('[data-t]'),function(e){if(t[e.dataset.t]!=null)e.textContent=t[e.dataset.t]})}
 function drawGrid(c){
   var h='',list=[];
   cats.forEach(function(cat){
     if(c&&cat.id!=c)return;
-    D.p.filter(function(p){return p.cat==cat.id&&!p.hidden}).sort(function(a,b){return (b.top?1:0)-(a.top?1:0)}).forEach(function(p){list.push(p)});
+    D.p.filter(function(p){return p.cat==cat.id&&(!p.hidden||window.EDIT)}).sort(function(a,b){return (b.top?1:0)-(a.top?1:0)}).forEach(function(p){list.push(p)});
   });
   list.forEach(function(p,i){
     var wide=(i==list.length-1&&list.length%2==1);
-    h+='<div class="card'+(wide?' wide':'')+'" data-open="'+p.id+'"><div class="pic">'+media(p,'',1)+'</div>'+
+    h+='<div class="card'+(wide?' wide':'')+(p.hidden?' hid':'')+'" data-open="'+p.id+'"><div class="pic">'+media(p,'',1)+'</div>'+
       '<div class="info"><h3>'+esc(p.name)+'</h3><div class="sub">'+esc(p.sub||'')+'</div><div class="note">'+esc(p.notes&&p.notes!='—'?p.notes:'')+'</div>'+
       '<div class="row">'+priceHtml(p)+'<span class="vol">'+esc(p.vol||'')+'</span></div><div class="ctl">'+ctrl(p)+'</div></div></div>';
   });
@@ -345,7 +351,7 @@ function updBar(){var t=totals();$('#bar').classList.toggle('show',t.c>0);$('#bC
 document.addEventListener('click',function(e){
   var a=e.target.closest('[data-add]');if(a){e.stopPropagation();setQ(a.dataset.add,1);return}
   var st=e.target.closest('.step button');if(st){e.stopPropagation();setQ(st.parentNode.dataset.id,+st.dataset.d);return}
-  var o=e.target.closest('[data-open]');if(o&&!e.target.closest('.ctl')){openP(o.dataset.open);return}
+  var o=e.target.closest('[data-open]');if(o&&!e.target.closest('.ctl')&&!window.EDIT){openP(o.dataset.open);return}
   var t=e.target.closest('.tab');if(t){[].forEach.call(document.querySelectorAll('.tab'),function(x){x.classList.toggle('on',x==t)});drawGrid(t.dataset.c);return}
 });
 document.addEventListener('contextmenu',function(e){if(!e.target.closest('input,textarea'))e.preventDefault()});
@@ -395,7 +401,8 @@ window.addEventListener('popstate',hide);
 (function(){var w=$('#petals'),n=window.innerWidth<600?7:12;for(var i=0;i<n;i++){var p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'%';p.style.setProperty('--dx',(Math.random()*120-60)+'px');p.style.animationDuration=(9+Math.random()*8)+'s';p.style.animationDelay=(-Math.random()*15)+'s';p.style.transform='scale('+(.6+Math.random()*.7)+')';w.appendChild(p)}})();
 
 if(D)render();
-try{fetch('data.json?t='+Date.now()).then(function(r){return r.json()}).then(function(n){if(JSON.stringify(n)!==JSON.stringify(D)){D=n;byId={};render()}}).catch(function(){})}catch(e){}
+if(!window.EDIT)try{fetch('data.json?t='+Date.now()).then(function(r){return r.json()}).then(function(n){if(JSON.stringify(n)!==JSON.stringify(D)){D=n;byId={};render()}}).catch(function(){})}catch(e){}
+if(window.EDIT){var es=document.createElement('script');es.src='edit.js?v='+Date.now();document.body.appendChild(es)}
 </script>
 </body>
 </html>
