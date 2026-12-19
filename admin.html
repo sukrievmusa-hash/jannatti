@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#22030a">
+<title>Админка JANNATTI</title>
+<style>
+:root{--gold:#d8b36a;--ink:#fbf5ee;--mut:#b99ea3;--line:#4a1824;--bg:#1a0207;--card:#2a0610;--red:#ff7a86;--ok:#7fcf8a;--wine:#8d1230}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:130px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--gold)}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+header{position:sticky;top:0;z-index:5;background:rgba(26,2,7,.97);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:10px;height:54px}header h1{font-size:18px;flex:1}
+.tabs{display:flex;gap:6px;overflow:auto;padding:10px 14px;max-width:720px;margin:0 auto;scrollbar-width:none}
+.tabs button{flex:none;padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:none;font-size:15px}
+.tabs button.on{background:var(--gold);border-color:var(--gold);color:#2a0610;font-weight:700}
+h2{font-size:21px;margin:16px 0 8px}h3{font-size:16px;margin:18px 0 6px;color:var(--gold)}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
+input[type=text],input[type=number],input[type=tel],input[type=password],select,textarea{width:100%;background:#35101b;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold)}textarea{min-height:80px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:10px;border:0;background:var(--gold);color:#2a0610;font-weight:700;text-decoration:none}
+.btn.sec{background:#431623;color:var(--ink)}.btn.red{background:none;border:1px solid var(--red);color:var(--red)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px;align-items:center}.mut{color:var(--mut);font-size:14px}
+.list{display:grid;gap:8px;margin-top:10px}
+.item{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;width:100%;text-align:left}
+.item img,.item .noimg{width:54px;height:54px;object-fit:cover;border-radius:8px;background:#35101b;flex:none}
+.item b{display:block;font-size:15px;font-weight:600}.item small{color:var(--mut)}
+.item .tx{flex:1;min-width:0;background:none;border:0;text-align:left}.item.off{opacity:.45}
+.mv{display:flex;flex-direction:column;gap:2px}.mv button{width:34px;height:24px;border-radius:6px;border:1px solid var(--line);background:none;font-size:12px}
+.sw{flex:none;width:50px;height:30px;border-radius:15px;border:0;background:#5a2a36;position:relative}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.15s}
+.sw.on{background:var(--ok)}.sw.on::after{left:23px}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.photos .ph{position:relative}
+.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#35101b;display:block}
+.photos .ph button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff}
+.photos .ph i{position:absolute;left:4px;bottom:4px;font-style:normal;font-size:11px;background:var(--gold);color:#2a0610;padding:2px 6px;border-radius:6px}
+.addph{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border:1px dashed var(--mut);border-radius:10px;color:var(--mut);font-size:14px;text-align:center;cursor:pointer}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(26,2,7,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:6}
+.bar .in{max-width:720px;margin:0 auto}.bar .btn{width:100%}
+#st{font-size:14px;margin-bottom:8px;min-height:20px;color:var(--mut)}.ok{color:var(--ok)}.err{color:var(--red)}
+.help ol,.help ul{margin:8px 0 8px 22px}.help li{margin:6px 0}.help p{margin:8px 0}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px}.chk input{width:22px;height:22px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const $=s=>document.querySelector(s),root=$("#root");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const FILE="data.json";
+let cfg=null;try{cfg=JSON.parse(localStorage.getItem("jn_gh"))}catch{}
+function guessRepo(){const h=location.hostname,seg=location.pathname.split("/").filter(Boolean)[0];if(h.endsWith(".github.io"))return{owner:h.split(".")[0],repo:seg&&!seg.endsWith(".html")?seg:h};return{owner:"sukrievmusa-hash",repo:"jannatti"}}
+const api=(path,opt={})=>fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/${path}`,{...opt,headers:{Authorization:"Bearer "+cfg.token,Accept:"application/vnd.github+json",...(opt.body?{"Content-Type":"application/json"}:{})}});
+const b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,""))));
+const b64e=s=>btoa(unescape(encodeURIComponent(s)));
+
+/* ---------- вход ---------- */
+function loginView(err=""){
+  const g=cfg||{...guessRepo(),branch:"main",token:""};
+  root.innerHTML=`<div class="wrap"><h2>Вход в админку JANNATTI</h2>
+  <p class="mut">Здесь можно менять товары, цены, фото и контакты. Всё сохраняется прямо на сайт.</p>
+  <div class="box"><label>Ключ доступа GitHub (токен)</label><input id="tok" type="password" autocomplete="off" value="${esc(g.token)}" placeholder="github_pat_…">
+  <div class="two"><div><label>Владелец</label><input id="own" type="text" value="${esc(g.owner)}" autocapitalize="off"></div><div><label>Репозиторий</label><input id="rep" type="text" value="${esc(g.repo)}" autocapitalize="off"></div></div>
+  <p class="err" style="margin-top:10px">${esc(err)}</p>
+  <button class="btn" id="go" style="width:100%;margin-top:12px">Войти</button></div>
+  <div class="box help"><b>Как получить ключ (один раз, 2 минуты):</b><ol>
+  <li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">эту страницу GitHub</a> и войдите в аккаунт, где лежит сайт.</li>
+  <li>Название любое, срок «No expiration» или 1 год.</li>
+  <li>Repository access: «Only select repositories», выберите <b>jannatti</b>.</li>
+  <li>Permissions → Repository permissions → «Contents»: <b>Read and write</b>.</li>
+  <li>Нажмите «Generate token», скопируйте ключ и вставьте сюда. Ключ хранится только на этом телефоне.</li></ol></div></div>`;
+  $("#go").onclick=async()=>{
+    const c={token:$("#tok").value.trim(),owner:$("#own").value.trim(),repo:$("#rep").value.trim(),branch:"main"};
+    $("#go").disabled=true;$("#go").textContent="Проверяю…";
+    try{
+      const r=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}/contents/${FILE}?ref=main`,{headers:{Authorization:"Bearer "+c.token,Accept:"application/vnd.github+json"}});
+      if(!r.ok)throw new Error(r.status===401?"Неверный ключ доступа":r.status===404?"Не найден репозиторий или файл данных (проверьте права ключа)":"Ошибка GitHub "+r.status);
+      localStorage.setItem("jn_gh",JSON.stringify(c));cfg=c;start();
+    }catch(e){cfg=c;loginView(e.message)}
+  };
+}
+
+/* ---------- редактор ---------- */
+let D=null,SHA=null,dirty=false,tab="p",editId=null,uploads={}; // uploads: path -> dataURL
+async function start(){
+  root.innerHTML='<div class="wrap"><p class="mut" style="margin-top:30px">Загружаю…</p></div>';
+  const r=await api(`contents/${FILE}?ref=${cfg.branch}&t=${Date.now()}`,{cache:"no-store"});
+  if(!r.ok){localStorage.removeItem("jn_gh");cfg=null;return loginView("Ключ не подошёл: "+r.status)}
+  const j=await r.json();SHA=j.sha;D=JSON.parse(b64d(j.content));
+  D.shop=D.shop||{};D.shop.optNotes=D.shop.optNotes||[];
+  view();
+}
+const find=id=>D.p.find(p=>p.id===id);
+function mark(){dirty=true;const b=$("#save");if(b)b.disabled=false;setSt("Есть несохранённые изменения")}
+function setSt(t,c=""){const e=$("#st");if(e){e.textContent=t;e.className=c}}
+function view(){
+  root.innerHTML=`<header><div class="wrap"><h1>Админка JANNATTI</h1><a class="btn sm sec" href="./" target="_blank">Сайт</a><button class="btn sm sec" id="out">Выйти</button></div>
+  <div class="tabs"><button data-t="p">Товары</button><button data-t="shop">Контакты и опт</button><button data-t="help">Помощь</button></div></header>
+  <div class="wrap" id="body"></div>
+  <div class="bar"><div class="in"><div id="st"></div><button class="btn" id="save" ${dirty?"":"disabled"}>Сохранить на сайт</button></div></div>`;
+  $("#out").onclick=()=>{if(dirty&&!confirm("Есть несохранённые изменения. Выйти?"))return;localStorage.removeItem("jn_gh");cfg=null;loginView()};
+  document.querySelectorAll(".tabs button").forEach(b=>{b.classList.toggle("on",b.dataset.t===tab);b.onclick=()=>{tab=b.dataset.t;editId=null;view()}});
+  $("#save").onclick=save;
+  if(tab==="p")editId?editView():listView();else if(tab==="shop")shopView();else helpView();
+  if(dirty)setSt("Есть несохранённые изменения");
+}
+function thumb(s){return s.replace("img/","img/t/")}
+function src(p){return uploads[p]||p}
+function listView(){
+  const cats=Object.fromEntries(D.cats.map(c=>[c.id,c.name]));
+  $("#body").innerHTML=`<h2>Товары</h2><p class="mut">Нажмите на товар, чтобы изменить. Переключатель показывает или скрывает товар на сайте. Стрелки меняют порядок.</p>
+  <div class="list">${D.p.map((p,i)=>`<div class="item ${p.hidden?"off":""}">
+   <div class="mv"><button data-up="${i}">▲</button><button data-dn="${i}">▼</button></div>
+   ${p.ph&&p.ph[0]?`<img src="${esc(src(p.ph[0]))}" alt="">`:`<div class="noimg"></div>`}
+   <button class="tx" data-e="${esc(p.id)}"><b>${esc(p.name)}</b><small>${esc(cats[p.cat]||"")} · ${p.price?p.price.toLocaleString("ru-RU")+" ₸":"цена по запросу"}${p.opt?" · опт "+p.opt.toLocaleString("ru-RU")+" ₸":""}${p.top?" · ХИТ":""}</small></button>
+   <button class="sw ${p.hidden?"":"on"}" data-v="${esc(p.id)}" aria-label="Показывать на сайте"></button></div>`).join("")}</div>
+  <button class="btn" id="add" style="width:100%;margin-top:14px">+ Добавить товар</button>`;
+  document.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{editId=b.dataset.e;view()});
+  document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const p=find(b.dataset.v);p.hidden=!p.hidden;mark();listView()});
+  const mv=(i,d)=>{const j=i+d;if(j<0||j>=D.p.length)return;[D.p[i],D.p[j]]=[D.p[j],D.p[i]];mark();listView()};
+  document.querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>mv(+b.dataset.up,-1));
+  document.querySelectorAll("[data-dn]").forEach(b=>b.onclick=()=>mv(+b.dataset.dn,1));
+  $("#add").onclick=()=>{const id="p"+Date.now().toString(36);D.p.push({id,cat:D.cats[0].id,name:"Новый товар",sub:"",notes:"",char:"",eff:"",vol:"",price:0,opt:0,ph:[]});mark();editId=id;view()};
+}
+function editView(){
+  const p=find(editId);if(!p){editId=null;return view()}
+  $("#body").innerHTML=`<div class="row" style="margin-top:14px"><button class="btn sm sec" id="back">← Назад</button></div><h2>Редактирование</h2>
+  <div class="box"><label>Название</label><input id="f-name" type="text" value="${esc(p.name)}">
+  <label>Подпись под названием (например, «парфюмированный»)</label><input id="f-sub" type="text" value="${esc(p.sub)}">
+  <label>Раздел</label><select id="f-cat">${D.cats.map(c=>`<option value="${esc(c.id)}" ${c.id===p.cat?"selected":""}>${esc(c.name)}</option>`).join("")}</select>
+  <div class="two"><div><label>Цена розница, ₸ (0 = по запросу)</label><input id="f-price" type="number" inputmode="numeric" value="${p.price||0}"></div><div><label>Цена опт, ₸</label><input id="f-opt" type="number" inputmode="numeric" value="${p.opt||0}"></div></div>
+  <div class="two"><div><label>Объём (например, 800 мл)</label><input id="f-vol" type="text" value="${esc(p.vol)}"></div><div><label>Минимум штук (для бокса 10)</label><input id="f-min" type="number" inputmode="numeric" value="${p.min||0}"></div></div>
+  <label>Ноты</label><input id="f-notes" type="text" value="${esc(p.notes)}">
+  <label>Характер</label><input id="f-char" type="text" value="${esc(p.char)}">
+  <label>Эффект</label><input id="f-eff" type="text" value="${esc(p.eff)}">
+  <label class="chk"><input type="checkbox" id="f-top" ${p.top?"checked":""}> Значок «ХИТ» и показ в начале</label>
+  <label class="chk"><input type="checkbox" id="f-show" ${p.hidden?"":"checked"}> Показывать на сайте</label></div>
+  <h3>Фото (первое главное)</h3><div class="photos" id="ph"></div>
+  <input type="file" id="file" accept="image/*" multiple hidden>
+  <button class="btn red" id="del" style="width:100%;margin-top:22px">Удалить товар</button>`;
+  const bind=(id,k,num)=>$(id).oninput=e=>{p[k]=num?(+e.target.value||0):e.target.value;if(k==="min"&&!p.min)delete p.min;mark()};
+  bind("#f-name","name");bind("#f-sub","sub");bind("#f-price","price",1);bind("#f-opt","opt",1);bind("#f-vol","vol");bind("#f-min","min",1);bind("#f-notes","notes");bind("#f-char","char");bind("#f-eff","eff");
+  $("#f-cat").onchange=e=>{p.cat=e.target.value;mark()};
+  $("#f-top").onchange=e=>{if(e.target.checked)p.top=true;else delete p.top;mark()};
+  $("#f-show").onchange=e=>{if(e.target.checked)delete p.hidden;else p.hidden=true;mark()};
+  $("#back").onclick=()=>{editId=null;view()};
+  $("#del").onclick=()=>{if(!confirm("Удалить товар «"+p.name+"»? Если не уверены, лучше просто скройте его."))return;D.p=D.p.filter(x=>x!==p);mark();editId=null;view()};
+  drawPh(p);
+  $("#file").onchange=async e=>{const fs=[...e.target.files];e.target.value="";setSt("Обрабатываю фото…");
+    for(const f of fs){try{const{full,th}=await shrink(f);const id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);const path=`img/u/${id}.webp`;uploads[path]=full;uploads[thumb(path)]=th;p.ph=p.ph||[];p.ph.push(path)}catch(er){setSt("Не удалось обработать фото","err")}}
+    mark();drawPh(p)};
+}
+function drawPh(p){
+  const ph=p.ph||[];
+  $("#ph").innerHTML=ph.map((s,i)=>`<div class="ph"><img src="${esc(src(s))}" alt=""><button data-x="${i}">×</button>${i===0?"<i>главное</i>":`<i data-m="${i}" style="cursor:pointer">сделать главным</i>`}</div>`).join("")+`<div class="addph" id="addph">+ Фото<br>с камеры или из галереи</div>`;
+  $("#addph").onclick=()=>$("#file").click();
+  document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{p.ph.splice(+b.dataset.x,1);mark();drawPh(p)});
+  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const i=+b.dataset.m;p.ph.unshift(p.ph.splice(i,1)[0]);mark();drawPh(p)});
+}
+async function shrink(file){
+  const bmp=await createImageBitmap(file);
+  const mk=(max,q)=>new Promise(res=>{const k=Math.min(1,max/Math.max(bmp.width,bmp.height*0.75));const c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);const out=c.toDataURL("image/webp",q);res(out.startsWith("data:image/webp")?out:c.toDataURL("image/jpeg",q))});
+  return{full:await mk(720,.7),th:await mk(380,.62)};
+}
+function shopView(){
+  const s=D.shop;
+  $("#body").innerHTML=`<h2>Контакты</h2><div class="box">
+  <label>Название магазина</label><input id="s-name" type="text" value="${esc(s.name)}">
+  <label>Номер WhatsApp для заказов (только цифры, например 77073895729)</label><input id="s-wa" type="tel" value="${esc(s.wa)}">
+  <label>Телефон для показа на сайте</label><input id="s-phone" type="text" value="${esc(s.phone)}">
+  <label>Instagram (без @)</label><input id="s-ig" type="text" value="${esc(s.ig)}" autocapitalize="off">
+  <label>Доставка (надпись внизу сайта)</label><input id="s-del" type="text" value="${esc(s.delivery)}">
+  <label>Оплата, например Kaspi (показывается в корзине мелким текстом, можно пусто)</label><input id="s-kaspi" type="text" value="${esc(s.kaspi)}"></div>
+  <h2>Оптовые условия</h2><div class="box"><label>Каждая строка показывается в рамке блока «Оптом»</label>
+  <textarea id="s-opt" rows="5">${esc((s.optNotes||[]).join("\n"))}</textarea></div>
+  <p class="mut">Оптовые цены в таблице берутся из поля «Цена опт» у товаров.</p>`;
+  const b=(id,k)=>$(id).oninput=e=>{s[k]=e.target.value.trim();mark()};
+  b("#s-name","name");b("#s-wa","wa");b("#s-phone","phone");b("#s-ig","ig");b("#s-del","delivery");b("#s-kaspi","kaspi");
+  $("#s-opt").oninput=e=>{s.optNotes=e.target.value.split("\n").map(x=>x.trim()).filter(Boolean);mark()};
+}
+function helpView(){
+  $("#body").innerHTML=`<div class="box help"><h2 style="margin-top:0">Как пользоваться</h2><ol>
+  <li><b>Изменить цену или название:</b> вкладка «Товары», нажмите на товар, поменяйте и нажмите «Сохранить на сайт».</li>
+  <li><b>Скрыть товар</b> (если закончился): переключатель справа в списке.</li>
+  <li><b>Добавить товар:</b> «+ Добавить товар», заполните поля, добавьте фото кнопкой «+ Фото», выберите раздел.</li>
+  <li><b>Фото:</b> первое фото главное. Лишнее удаляется крестиком.</li>
+  <li><b>Номер WhatsApp и опт:</b> вкладка «Контакты и опт».</li>
+  <li>После сохранения сайт обновится через 1–2 минуты. Потом обновите страницу сайта.</li></ol>
+  <p class="mut">Если что-то не получается, обновите эту страницу: несохранённые правки не пропадут, пока вы не выйдете.</p></div>`;
+}
+async function save(){
+  const btn=$("#save");btn.disabled=true;
+  try{
+    const paths=Object.keys(uploads).filter(p=>D.p.some(x=>(x.ph||[]).some(q=>q===p||thumb(q)===p)));
+    let n=0;
+    for(const path of paths){
+      n++;setSt(`Загружаю фото ${n} из ${paths.length}…`);
+      const content=uploads[path].split(",")[1];
+      const r=await api(`contents/${path}`,{method:"PUT",body:JSON.stringify({message:"Фото из админки",content,branch:cfg.branch})});
+      if(!r.ok&&r.status!==422)throw new Error("Фото не загрузилось: "+r.status);
+    }
+    setSt("Сохраняю данные…");
+    const cur=await api(`contents/${FILE}?ref=${cfg.branch}&t=${Date.now()}`,{cache:"no-store"});
+    const cj=await cur.json();
+    if(cj.sha!==SHA)throw new Error("Данные на сайте изменились с другого устройства. Обновите страницу админки, чтобы не затереть чужие правки.");
+    D.build=(D.build||0)+1;
+    const r=await api(`contents/${FILE}`,{method:"PUT",body:JSON.stringify({message:"Правки из админки",content:b64e(JSON.stringify(D,null,1)),sha:SHA,branch:cfg.branch})});
+    if(!r.ok)throw new Error(r.status===403||r.status===401?"Нет прав на запись: проверьте ключ (Contents: Read and write)":"Ошибка GitHub "+r.status);
+    const j=await r.json();SHA=j.content.sha;
+    paths.forEach(p=>delete uploads[p]);
+    dirty=false;setSt("Сохранено. Сайт обновится через 1–2 минуты.","ok");
+  }catch(e){setSt(e.message,"err");btn.disabled=false}
+}
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+if(cfg&&cfg.token)start();else loginView();
+</script>
+</body>
+</html>
