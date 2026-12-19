@@ -1,5 +1,5 @@
 {
- "build": 4,
+ "build": 5,
  "shop": {
   "name": "JANNATTI",
   "tagline": "Premium · Eco · Care",
@@ -46,8 +46,8 @@
    "price": 10000,
    "opt": 0,
    "ph": [
-    "img/box1.webp",
-    "img/box2.webp"
+    "img/box2.webp",
+    "img/box1.webp"
    ],
    "top": true,
    "min": 10
@@ -145,8 +145,8 @@
    "price": 4000,
    "opt": 3000,
    "ph": [
-    "img/sh1.webp",
-    "img/sh3.webp"
+    "img/sh3.webp",
+    "img/sh1.webp"
    ]
   },
   {
@@ -161,8 +161,8 @@
    "price": 4000,
    "opt": 3000,
    "ph": [
-    "img/bal1.webp",
-    "img/bal2.webp"
+    "img/bal2.webp",
+    "img/bal1.webp"
    ]
   }
  ]
