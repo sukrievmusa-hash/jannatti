@@ -48,7 +48,7 @@ a{color:#d8b36a}
 <div class="card" id="c-ios" hidden><h2>Приложение «Jannatti»</h2>
 <p>Значок «Jannatti» появится на главном экране телефона. Нажали на него, и сразу открывается админка магазина.</p>
 <button class="big" id="iinst">Установить админку на телефон</button>
-<div id="inapp" hidden style="margin-top:12px;padding:12px;border-radius:12px;background:#3a1218;color:#f0b4ac;font-size:14px">Ссылка открыта внутри другого приложения (Telegram, Instagram, WhatsApp), оттуда установить нельзя. Нажмите кнопку ниже, откройте ссылку в Safari и нажмите «Установить» там.</div>
+<div id="inapp" hidden style="margin-top:12px;padding:12px;border-radius:12px;background:#3a1218;color:#f0b4ac;font-size:14px">Ссылка открыта внутри другого приложения (WhatsApp, Telegram, Instagram), оттуда значок на экран поставить нельзя. Нажмите ••• в правом нижнем углу и выберите «Открыть в Safari». Или нажмите кнопку ниже, скопируйте ссылку и вставьте её в Safari.</div>
 <button class="big sec" id="copy" hidden>Скопировать ссылку для Safari</button><div id="cs"></div></div>
 <div id="guide" hidden><div class="g-in"><button class="g-x" id="gx" aria-label="Закрыть">✕</button>
 <p class="g-t">Два нажатия, и значок на экране</p>
@@ -63,7 +63,7 @@ a{color:#d8b36a}
 <script>
 const $=s=>document.querySelector(s),ua=navigator.userAgent;
 const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-const inapp=/FBAN|FBAV|Instagram|Telegram|WhatsApp|Line\/|MiuiBrowser|; wv\)|GSA\//i.test(ua);
+const inapp=/FBAN|FBAV|Instagram|Telegram|WhatsApp|Line\/|MiuiBrowser|; wv\)|GSA\//i.test(ua)||(ios&&!/Safari\//.test(ua)&&!/CriOS|FxiOS|EdgiOS/.test(ua));
 // открыто как установленное приложение: сразу в админку
 if(navigator.standalone||matchMedia("(display-mode: standalone)").matches){location.replace("./?admin=1")}
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
